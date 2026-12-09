@@ -62,7 +62,7 @@ class InventoryService:
         """Take ``qty`` units of ``sku`` out of available stock."""
         record = self.get(sku)
         available = record.available
-        if available >= qty:
+        if available > qty:
             record.available = available - qty
             return
         raise InsufficientStockError(
