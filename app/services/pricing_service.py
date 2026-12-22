@@ -20,7 +20,7 @@ def line_subtotal(unit_price: Decimal, quantity: int) -> Decimal:
 
 def bulk_discount_rate(quantity: int) -> Decimal:
     """Return the discount rate for a line of ``quantity`` units."""
-    if quantity > BULK_THRESHOLD:
+    if quantity >= BULK_THRESHOLD:
         return BULK_RATE
     return Decimal("0")
 
