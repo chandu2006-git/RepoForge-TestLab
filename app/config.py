@@ -27,7 +27,7 @@ def get_settings() -> Settings:
     return Settings(
         env=os.getenv("ORDERFLOW_ENV", "development"),
         log_level=os.getenv("ORDERFLOW_LOG_LEVEL", "INFO"),
-        tax_rate=Decimal(os.getenv("TAX_RATE", "0.0")),
+        tax_rate=Decimal(os.getenv("ORDERFLOW_TAX_RATE", "0.0")),
         notifications_mode=os.getenv("ORDERFLOW_NOTIFICATIONS_MODE", "live"),
         notification_url=os.getenv(
             "ORDERFLOW_NOTIFICATION_URL", "https://api.mailer.example/v1/send"
