@@ -84,7 +84,7 @@ class OrderService:
             self.idempotency.remember(idempotency_key, body, order_id)
 
         try:
-            self.notifier.send_order_confirmation(order.customer_email, order_id, order.total)
+            await self.notifier.send_order_confirmation(order.customer_email, order_id, order.total)
         except Exception:
             logger.warning("could not send confirmation for %s", order_id)
 
