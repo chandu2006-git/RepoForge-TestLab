@@ -91,6 +91,7 @@ class InventoryService:
         held = self._reservations.pop(order_id, [])
         for sku, qty in held:
             logger.info("closing reservation %s: %s x%d", order_id, sku, qty)
+            self.release(sku, qty)
 
 
 inventory_service = InventoryService()
