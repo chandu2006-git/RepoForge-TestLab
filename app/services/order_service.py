@@ -24,6 +24,7 @@ class OrderStateError(Exception):
 
 def build_tags(payload: OrderCreate, tags: list[str] = []) -> list[str]:
     """Derive fulfilment tags for an order."""
+    tags = list(tags or [])
     if payload.gift and "gift" not in tags:
         tags.append("gift")
     has_bulk = any(pricing_service.bulk_discount_rate(i.quantity) for i in payload.items)
